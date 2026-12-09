@@ -4,6 +4,36 @@ Application web qui regroupe des opérations faites jusque-là à la main dans l
 
 > Code publié avec l'accord de l'employeur, en version anonymisée : les noms de la société, des serveurs, des banques, des agences et des personnes ont été remplacés. La démonstration tourne sur des données fictives.
 
+## Aperçu
+
+Captures de la démonstration (données fictives).
+
+**Tableau de bord** : opérations du mois, ce qui attend une validation, prochaines tâches planifiées.
+
+![Tableau de bord](docs/captures/tableau_de_bord.png)
+
+**Effets, avant validation** : extraction, contrôles, corrections automatiques et répartition par banque. Rien n'est écrit dans Cassiopae avant le clic sur « Valider et intégrer ».
+
+![Préparation d'une intégration d'effets](docs/captures/effets_preparation.png)
+
+**Effets, après intégration** : comparaison entre ce qui a été envoyé et ce que Cassiopae a réellement créé (règlements, écart, lettrage, anomalies).
+
+![Résultat d'une intégration d'effets](docs/captures/effets_resultat.png)
+
+**Rejets bancaires** : un fichier par banque, converti au format du batch, avec le détail avant / après de chaque ligne.
+
+![Conversion des rejets bancaires](docs/captures/rejets.png)
+
+**Impôts** : chaque ligne du fichier est contrôlée dans Cassiopae avant écriture : à compléter, déjà renseignée, doublon, introuvable ou invalide.
+
+![Contrôle d'un fichier d'impôts](docs/captures/impots.png)
+
+**Supervision et administration** : tâches planifiées avec leurs garde-fous, utilisateurs, rôles et journal.
+
+![Supervision](docs/captures/supervision.png)
+
+![Administration](docs/captures/administration.png)
+
 ## Le point de départ
 
 Chaque opération avait son mode opératoire. Pour les effets, il fallait extraire les données, appliquer les règles à la main, déposer un fichier sur le serveur, lancer le batch, puis vérifier le résultat dans l'ERP. Pour les rejets, on convertissait les fichiers de chaque banque avec une moulinette Access. Pour les impôts, on générait des INSERT dans un fichier Excel puis on les collait dans un outil SQL.
@@ -45,7 +75,7 @@ cd backend
 python -m uvicorn app.main:app --port 8080
 ```
 
-Sans fichier `config.toml`, l'application démarre en mode démonstration : Oracle, batchs et annuaire sont simulés, rien n'est écrit. Comptes : `admin`, `backoffice`, `compta`, `lecture`, mot de passe `demo`. Le fichier d'effets de démonstration (`backend/demo/effets_demo.csv`) et les fichiers bancaires des tests sont fictifs.
+Sans fichier `config.toml`, l'application démarre en mode démonstration : Oracle, batchs et annuaire sont simulés, rien n'est écrit. Comptes : `admin`, `backoffice`, `compta`, `lecture`, mot de passe `demo`. Les données de démonstration sont fictives : le fichier d'effets (`backend/demo/effets_demo.csv`), le fichier d'impôts à importer (`backend/demo/impots_demo.xlsx`) et les fichiers bancaires de rejets (`backend/tests/donnees/`).
 
 Tests (en mode démonstration) :
 

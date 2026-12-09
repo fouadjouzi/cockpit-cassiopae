@@ -39,12 +39,12 @@ function Laterale({ replie, onReplier, mobile, onFermer }: { replie: boolean; on
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" />
       <div className="relative flex items-center gap-3 px-4 pb-5 pt-5">
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white p-1.5 shadow-lg shadow-black/20">
-          <img src="/logo.png" alt="LeaseCo Leasing" className="h-full w-full object-contain" />
+          <img src="/logo.png" alt="LeaseCo" className="h-full w-full object-contain" />
         </div>
         {!replie && (
           <div className="min-w-0">
             <div className="truncate text-[15px] font-semibold text-white">{config?.nom || "Cockpit Cassiopae"}</div>
-            <div className="text-[12px] text-ink-400">LeaseCo Leasing</div>
+            <div className="text-[12px] text-ink-400">LeaseCo</div>
           </div>
         )}
         {mobile && <button onClick={onFermer} className="ml-auto rounded-lg p-1.5 text-ink-300 hover:bg-white/10" aria-label="Fermer le menu"><X className="h-5 w-5" /></button>}

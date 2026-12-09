@@ -36,8 +36,8 @@ export default function Connexion() {
         <div className="absolute -right-10 bottom-10 h-80 w-80 animate-mesh rounded-full bg-accent-500/15 blur-3xl [animation-delay:-6s]" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <div className="flex items-center gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-xl bg-white p-1.5 shadow-xl"><img src="/logo.png" alt="LeaseCo Leasing" className="h-full w-full object-contain" /></div>
-            <div><div className="text-[15px] font-semibold">LeaseCo Leasing</div><div className="text-[12.5px] text-ink-300">Direction des Systèmes d'Information</div></div>
+            <div className="grid h-12 w-12 place-items-center rounded-xl bg-white p-1.5 shadow-xl"><img src="/logo.png" alt="LeaseCo" className="h-full w-full object-contain" /></div>
+            <div><div className="text-[15px] font-semibold">LeaseCo</div><div className="text-[12.5px] text-ink-300">Direction des Systèmes d'Information</div></div>
           </div>
           <div className="max-w-xl">
             <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 }} className="text-[44px] font-semibold leading-[1.08] tracking-tight">
@@ -110,7 +110,7 @@ export default function Connexion() {
               </div>
             </div>
           )}
-          <p className="mt-8 text-center text-[12px] text-ink-400">Accès réservé au personnel autorisé de LeaseCo Leasing.</p>
+          <p className="mt-8 text-center text-[12px] text-ink-400">Accès réservé au personnel autorisé de LeaseCo.</p>
         </motion.form>
       </div>
     </div>
