@@ -1,0 +1,26 @@
+{000000} 2026-10-04 17:27:34.890.533 CBatch       TRACE   *****************************************************************************
+{000000} 2026-10-04 17:27:34.906.161 CBatch       TRACE   Procedure launcher 4.5.3-4.6.rev-84724
+{000000} 2026-10-04 17:27:34.906.161 CBatch       TRACE   *****************************************************************************
+{000000} 2026-10-04 17:27:34.921.783 CBatch       TRACE   -coEFFET -z4 -d1_C:\Effets\Effets_05-10-2026\FICHIER_EFFET_05-10-2026.csv -cl1C:\Effets\Effets_05-10-2026\effetcl1_05-10-2026.log -clC:\Effets\Effets_05-10-2026\effetcl_05-10-2026.log -cl2C:\Effets\Effets_05-10-2026\effetcl2_05-10-2026.log -ffCSV -uBATCHCPT --dbSRV_ERP --owTRSRV_ERP --usBATCHCPT --V4 
+{000000} 2026-10-04 17:27:34.953.038 CBatch       TRACE   *****************************************************************************
+{000000} 2026-10-04 17:27:34.953.038 CBatch       TRACE   
+{000000} 2026-10-04 17:27:34.968.661 Thot::Db     TRACE   Connection to SRV_ERP with user TRSRV_ERP
+{000000} 2026-10-04 17:27:35.859.289 Thot::Db    INFO     Client version 12.1.0.2.0
+{000000} 2026-10-04 17:27:36.093.664 Thot::Db     TRACE   Connection Success
+{000000} 2026-10-04 17:27:36.093.664 Thot::Db    INFO     Server version Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+With the Partitioning, OLAP, Advanced Analytics and Real Application Testing options
+{000000} 2026-10-04 17:27:36.109.290 Thot::Db    INFO     Client Charset AL32UTF8
+{000000} 2026-10-04 17:27:36.124.915 CBatch       TRACE   Oracle Session Number14102805
+{000000} 2026-10-04 17:27:36.249.979 Thot::Db     TRACE   Commit
+{000000} 2026-10-04 17:27:36.265.537 CBatch       TRACE   1Elements treated
+{000000} 2026-10-04 17:27:36.265.537 CBatch       TRACE   1/1
+{000000} 2026-10-04 17:27:36.453.242 Thot::Bulk  INFO     Insert Method
+{000000} 2026-10-04 17:27:36.468.667 Thot::Bulk DEBUG     Execute
+{000000} 2026-10-04 17:27:36.499.911              TRACE      <<1530334
+{000000} 2026-10-04 17:27:36.499.911              TRACE      <<BATCHCPT
+{000000} 2026-10-04 17:27:36.499.911              TRACE      <<BRD
+{000000} 2026-10-04 17:27:42.015.544 Thot::Db     TRACE   Commit
+{000000} 2026-10-04 17:27:42.031.165 CBatch       TRACE   9023
+{000000} 2026-10-04 17:27:42.031.165 CBatch       TRACE   OK ReturnCode 0
+{000000} 2026-10-04 17:27:42.046.794 Thot::Db     TRACE   Commit
+{000000} 2026-10-04 17:27:42.046.794 BatchName    TRACE   Duree totale du traitement :0 h 0 m 7s

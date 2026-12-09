@@ -1,0 +1,18 @@
+# Configuration réelle (mots de passe)
+config.toml
+config.*.toml
+!config.example.toml
+
+# Base locale, journaux et fichiers des opérations
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Interface
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo

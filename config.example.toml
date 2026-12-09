@@ -1,0 +1,107 @@
+# Cockpit Cassiopae — configuration. Copier en config.toml (à côté de ce fichier) puis adapter.
+# config.toml contient des mots de passe : il ne va jamais dans Git ni dans un e-mail. Droits de lecture : le compte du service seulement.
+
+[app]
+nom = "Cockpit Cassiopae"
+mode = "demo"                       # "demo" : tout est simulé (aucune écriture) · "reel" : Oracle et serveurs batch réels
+dossier_donnees = "data"            # base locale, historique, fichiers des opérations
+url = "http://prod-appli.entreprise.local:8080"  # adresse du cockpit (liens dans les e-mails)
+
+[annuaire]                          # connexion avec le compte Windows (kit LeaseCo validé)
+actif = false
+serveur = "ldap://dc01.entreprise.local"      # ldap:// = NTLM (port 389) · ldaps:// = certificat (port 636)
+domaine = "entreprise.local"
+domaine_netbios = "LeaseCo"
+base = "OU=LeaseCo USERS,DC=LeaseCo,DC=local"
+certificat_ca = ""                  # ldaps seulement : certificat .pem de l'AD
+
+[messagerie]                        # Microsoft 365 LeaseCo, envoi direct (destinataires @entreprise.dz, port 25 sortant)
+actif = false
+serveur = "entreprise.mail.protection.outlook.com"
+port = 25
+starttls = false
+utilisateur = ""
+mot_de_passe = ""
+expediteur = "leaseco.atlas@entreprise.dz"
+nom_expediteur = "Cockpit Cassiopae"
+
+[securite]
+administrateurs = []                # premiers administrateurs (identifiants Windows), ex. ["k.benali"]
+duree_session_heures = 8
+cookie_https = false                # true si le cockpit est servi en HTTPS
+mot_de_passe_demo = "demo"          # mode démo uniquement
+
+[facturation]
+double_validation = true            # la personne qui valide doit être différente de celle qui a préparé
+acteur_gestion = 2                  # FAC.ACTIDGESTION
+prefixe_table = "FACIR_"            # table des FACID retenus : FACIR_MMAAAA
+
+[outils]
+mot_de_passe_provisoire = "uticode"   # réinitialisation : "uticode" (mot de passe = identifiant) ou "aleatoire"
+
+[impots]
+cchsid_reference = "TFDCCHSID2868"
+cchsid_date = "TFDCCHSID2867"
+
+# Profils des banques pour les rejets (exceptions à la conversion standard)
+# [rejets.banques.BQB]
+# permuter = [[2, 3]]               # échange les colonnes 2 et 3 (à confirmer)
+
+# ------------------------------------------------------------------ RECETTE (clone)
+[environnements.recette]
+libelle = "Recette"
+[environnements.recette.oracle]
+dsn = "recette-oracle.entreprise.local:1521/SRV_ERP"
+utilisateur = "BATCH_USER"
+mot_de_passe = ""
+utilisateur_front = "FRONT_USER"
+mot_de_passe_front = ""
+utilisateur_effets = "EFFET"              # schéma des effets (extraction)
+mot_de_passe_effets = ""                    # mot de passe du schéma EFFET (jamais affiché)
+[environnements.recette.serveur_batch]
+execution = "distant"               # "distant" (WinRM depuis le serveur d'application) ou "local"
+hote = "recette-batch.entreprise.local"
+utilisateur = 'LeaseCo\svc_cockpit'
+mot_de_passe = ""
+bin = 'D:\Cassiopae\Tomcat\LeaseCo\apps\common\bin'
+dossier_effets = 'C:\Effets'
+dossier_rejets = 'D:\BATCH_LEASECO\EFFET'
+dossier_facturation = 'D:\BATCH_LEASECO\OUTPUT\batch_IR'
+cache = 'D:\Cassiopae\Tomcat\LeaseCo\CleanCache\CleanCache.bat'
+[environnements.recette.cassiopae]
+compte_batch = "BATCHCPT"
+schema = "BATCH_USER"
+mot_de_passe_schema = ""            # --owBATCH_USER/<ce mot de passe> (jamais affiché)
+base = "SRV_ERP"
+
+# ------------------------------------------------------------------ PRODUCTION
+[environnements.production]
+libelle = "Production"
+[environnements.production.oracle]
+dsn = "prod-oracle.entreprise.local:1521/SRV_ERP"
+utilisateur = "BATCH_USER"
+mot_de_passe = ""
+utilisateur_front = "FRONT_USER"
+mot_de_passe_front = ""
+utilisateur_effets = "EFFET"              # schéma des effets (extraction)
+mot_de_passe_effets = ""                    # mot de passe du schéma EFFET (jamais affiché)
+[environnements.production.serveur_batch]
+execution = "distant"
+hote = "prod-batch.entreprise.local"
+utilisateur = 'LeaseCo\svc_cockpit'
+mot_de_passe = ""
+bin = 'D:\Cassiopae\Tomcat\LeaseCo\apps\common\bin'
+dossier_effets = 'C:\Effets'
+dossier_rejets = 'D:\BATCH_LEASECO\EFFET'
+dossier_facturation = 'D:\BATCH_LEASECO\OUTPUT\batch_IR'
+cache = 'D:\Cassiopae\Tomcat\LeaseCo\CleanCache\CleanCache.bat'
+[environnements.production.cassiopae]
+compte_batch = "BATCHCPT"
+schema = "BATCH_USER"
+mot_de_passe_schema = ""
+base = "SRV_ERP"
+
+# ------------------------------------------------------------------ Commandes des batchs (facultatif : valeurs par défaut intégrées)
+# {bin} {compte} {schema} {mdp} {base} + valeurs propres à chaque batch. {mdp} est masqué à l'affichage.
+[commandes]
+# calcul_ir = '{bin}\batchcalculir.exe -d{date} -cl{log} -u{compte} --us{compte} --ow{schema}/{mdp} --db{base} --v4'
